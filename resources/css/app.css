@@ -1,0 +1,539 @@
+@import 'tailwindcss';
+@import '@lattice-php/lattice/css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand: #7c3aed;
+    --color-brand-hover: #6d28d9;
+    --color-accent: #06b6d4;
+}
+
+:root {
+    color-scheme: light;
+    --brand: #7c3aed;
+    --brand-hover: #6d28d9;
+    --brand-btn: #7c3aed;
+    --brand-btn-hover: #6d28d9;
+    --brand-subtle: #f5f3ff;
+    --accent: #0e7490;
+    --accent-bright: #06b6d4;
+    --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+
+    --bg: #f7f7fa;
+    --surface: #ffffff;
+    --surface-muted: #f1f1f6;
+    --border: #e6e6ef;
+    --text: #18181b;
+    --text-muted: #6b6b80;
+    --text-subtle: #9a9aae;
+}
+
+.dark {
+    color-scheme: dark;
+    --brand: #a78bfa;
+    --brand-hover: #c4b5fd;
+    --brand-btn: #7c3aed;
+    --brand-btn-hover: #6d28d9;
+    --brand-subtle: #1e1633;
+    --accent: #22d3ee;
+    --accent-bright: #22d3ee;
+    --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+
+    --bg: #0b0b12;
+    --surface: #14141f;
+    --surface-muted: #1b1b29;
+    --border: #26263a;
+    --text: #ededf3;
+    --text-muted: #9b9bb0;
+    --text-subtle: #6b6b80;
+}
+
+.sso-auth-page {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.sso-auth-layout {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+
+.sso-brand-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    color: #fff;
+    background: var(--brand-gradient);
+}
+
+.sso-brand-panel::before,
+.sso-brand-panel::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    content: "";
+    pointer-events: none;
+}
+
+.sso-brand-panel::before {
+    top: -8rem;
+    left: -8rem;
+    width: 24rem;
+    height: 24rem;
+    background: rgb(255 255 255 / 10%);
+    filter: blur(2rem);
+}
+
+.sso-brand-panel::after {
+    right: -9rem;
+    bottom: -9rem;
+    width: 30rem;
+    height: 30rem;
+    background: rgb(34 211 238 / 24%);
+    filter: blur(3rem);
+}
+
+.sso-brand-lockup {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.sso-brand-mark {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 14%);
+    box-shadow: 0 0.5rem 1.25rem rgb(24 24 27 / 12%);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    backdrop-filter: blur(0.75rem);
+}
+
+.sso-brand-story {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 34rem);
+    margin-block: auto;
+    padding-block: 4rem;
+}
+
+.sso-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 14%);
+    color: rgb(255 255 255 / 94%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(0.75rem);
+}
+
+.sso-brand-badge-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: #a5f3fc;
+    box-shadow: 0 0 0.75rem rgb(165 243 252 / 70%);
+}
+
+.sso-brand-headline {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+}
+
+.sso-brand-description {
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
+    color: rgb(255 255 255 / 86%);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.sso-brand-footer {
+    position: relative;
+    z-index: 1;
+    color: rgb(255 255 255 / 72%);
+    font-size: 0.75rem;
+}
+
+.sso-login-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 6vw, 6rem);
+    background: var(--bg);
+}
+
+.sso-login-header {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.sso-mobile-brand {
+    display: none;
+}
+
+.sso-login-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sso-secure-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.sso-secure-label svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--brand);
+}
+
+.sso-theme-toggle {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sso-theme-toggle:hover {
+    background: var(--surface-muted);
+    color: var(--text);
+}
+
+.sso-theme-toggle:focus-visible,
+.sso-form-field input:focus-visible,
+.sso-remember input:focus-visible,
+.sso-submit:focus-visible {
+    outline: 3px solid rgb(124 58 237 / 32%);
+    outline-offset: 2px;
+}
+
+.sso-theme-toggle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.sso-theme-icon-sun {
+    display: none;
+}
+
+.dark .sso-theme-icon-moon {
+    display: none;
+}
+
+.dark .sso-theme-icon-sun {
+    display: block;
+}
+
+.sso-login-content {
+    width: 100%;
+    max-width: 28rem;
+    margin: auto;
+    padding-block: 1.75rem;
+}
+
+.sso-login-eyebrow {
+    margin: 0 0 0.8rem;
+    color: var(--brand);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sso-login-title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.sso-login-subtitle {
+    margin: 0.75rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.sso-login-form {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.5rem;
+}
+
+.sso-form-field {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.sso-form-field label {
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sso-form-field input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.sso-form-field input::placeholder {
+    color: var(--text-subtle);
+}
+
+.sso-form-field input:focus {
+    border-color: var(--brand);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(124 58 237 / 16%);
+}
+
+.sso-field-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.dark .sso-field-error {
+    color: #fca5a5;
+}
+
+.sso-form-message {
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.sso-form-message--error {
+    border-color: rgb(220 38 38 / 24%);
+    background: rgb(220 38 38 / 5%);
+    color: #b91c1c;
+}
+
+.dark .sso-form-message--error {
+    color: #fca5a5;
+}
+
+.sso-form-message--status {
+    border-color: rgb(22 163 74 / 24%);
+    background: rgb(22 163 74 / 6%);
+    color: #15803d;
+}
+
+.dark .sso-form-message--status {
+    color: #86efac;
+}
+
+.sso-remember {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.sso-remember input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--brand);
+}
+
+.sso-submit {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: var(--brand-btn);
+    box-shadow: 0 0.5rem 1rem rgb(124 58 237 / 18%);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.sso-submit:hover {
+    background: var(--brand-btn-hover);
+    box-shadow: 0 0.7rem 1.25rem rgb(124 58 237 / 24%);
+}
+
+.sso-submit:active {
+    transform: translateY(1px);
+}
+
+.sso-submit svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sso-login-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.sso-login-note svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--accent);
+}
+
+.sso-login-footer {
+    color: var(--text-subtle);
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .sso-auth-layout {
+        display: block;
+        width: 100%;
+    }
+
+    .sso-brand-panel {
+        display: none;
+    }
+
+    .sso-login-panel {
+        width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 1.5rem clamp(1.25rem, 6vw, 3rem);
+    }
+
+    .sso-login-header {
+        justify-content: space-between;
+    }
+
+    .sso-mobile-brand {
+        display: flex;
+        gap: 0.6rem;
+        color: var(--text);
+        font-size: 1rem;
+    }
+
+    .sso-mobile-brand .sso-brand-mark {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-color: rgb(124 58 237 / 18%);
+        background: var(--brand-gradient);
+        font-size: 1rem;
+    }
+
+    .sso-login-content {
+        padding-block: 2.5rem;
+    }
+
+    .sso-login-footer {
+        padding-top: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .sso-secure-label {
+        display: none;
+    }
+
+    .sso-login-content {
+        padding-block: 2rem;
+    }
+
+    .sso-login-title {
+        font-size: 2rem;
+    }
+
+    .sso-login-form {
+        gap: 1.1rem;
+        margin-top: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
